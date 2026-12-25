@@ -8,30 +8,68 @@
 
 /* Begin PBXBuildFile section */
 		028AD079DB5D287B7DC451B6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE314D642D18E1E2BF5A790D /* SettingsView.swift */; };
+		0BE304D55C8A71F20FEE4E03 /* CleanupProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E019A1B80D949A7C23CE4BAE /* CleanupProtocol.swift */; };
+		0CAA0682E5B422F448EA4809 /* ExtensionProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9412F5462998DA7BB77704DE /* ExtensionProcess.swift */; };
+		0D213D8CE93981BF240C7B97 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846CDF4135867CFBE91FF981 /* main.swift */; };
+		0F848C3B977668BED3CC20EC /* ManageHelper.sh in Resources */ = {isa = PBXBuildFile; fileRef = 32894DA5937977E0ADD10874 /* ManageHelper.sh */; };
+		1903F4C82CAE1758AFCF93B9 /* ExtensionCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB55585A078A203A09C69A9 /* ExtensionCleanup.swift */; };
+		24477221F67FCB4BA4774359 /* HelperInstallation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95750DC85A7E44C070007ADA /* HelperInstallation.swift */; };
 		2C6905B4BCD8C8144C31D7B3 /* ProxifierSwitchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAAE23A9CF54A9F9F8E4F7D2 /* ProxifierSwitchApp.swift */; };
 		36D5DDFCC293A3A40B3FA04D /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32E5807A731F0CA3EA656672 /* AppConstants.swift */; };
 		3C108E884976D4A4005B04DE /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB79006CA42BE82EDF110060 /* SettingsStore.swift */; };
+		490BCBCA2E808B55BAB887C3 /* com.local.ProxifierSwitch.Helper in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = A0D2F8550542832EF861A874 /* com.local.ProxifierSwitch.Helper */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		49E846D09AC4AAB279F0F68A /* ProxifierController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47325938E0F249DAB98CA85 /* ProxifierController.swift */; };
+		63841CA2CB40C7753F0BE150 /* CleanupProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E019A1B80D949A7C23CE4BAE /* CleanupProtocol.swift */; };
 		7A30624B5BAABBEA9E00CC76 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272F68369BC46B072A2E80A4 /* AppState.swift */; };
 		8CA52B0F7C2A59C60249028B /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6826F0887A9C9A5E0571211 /* Diagnostics.swift */; };
 		8D394D0399D7019971C7AB6C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1632EC713C26CE1F44ECFD15 /* Assets.xcassets */; };
-		BE01CB2B0DC9583E58517268 /* LoginItemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7F6A7300CE73C9FE819EB19 /* LoginItemManager.swift */; };
 		C802B4F47AC48167042A9642 /* WiFiMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B75BF0BD918FB0EBEF80D38 /* WiFiMonitor.swift */; };
 		E6A65387E08DEEC6BC6A5F03 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB7CD1A76E93FB21B6877E0 /* MenuBarView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		ECA61A717629F73408238C18 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CFAEFE999A1E8E1ADFA20DBF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0E009A27AE5112A4ABD911AA;
+			remoteInfo = CleanupHelper;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F483D5A7735B139271502513 /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				490BCBCA2E808B55BAB887C3 /* com.local.ProxifierSwitch.Helper in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		04C45C54F736378829C5C362 /* Proxifier Switch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Proxifier Switch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0BB7CD1A76E93FB21B6877E0 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		1632EC713C26CE1F44ECFD15 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		272F68369BC46B072A2E80A4 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		32894DA5937977E0ADD10874 /* ManageHelper.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = ManageHelper.sh; sourceTree = "<group>"; };
 		32E5807A731F0CA3EA656672 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
 		3635D7A1CF003BE9F5B14A1A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		6255AA78E7CF29E4C77BADA6 /* ProxifierSwitch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProxifierSwitch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		846CDF4135867CFBE91FF981 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		8B40CFA29983E0E9B95D9B13 /* ProxifierSwitch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ProxifierSwitch.entitlements; sourceTree = "<group>"; };
 		8B75BF0BD918FB0EBEF80D38 /* WiFiMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiMonitor.swift; sourceTree = "<group>"; };
-		A7F6A7300CE73C9FE819EB19 /* LoginItemManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemManager.swift; sourceTree = "<group>"; };
+		9412F5462998DA7BB77704DE /* ExtensionProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionProcess.swift; sourceTree = "<group>"; };
+		95750DC85A7E44C070007ADA /* HelperInstallation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperInstallation.swift; sourceTree = "<group>"; };
+		A0D2F8550542832EF861A874 /* com.local.ProxifierSwitch.Helper */ = {isa = PBXFileReference; includeInIndex = 0; path = com.local.ProxifierSwitch.Helper; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE314D642D18E1E2BF5A790D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DAAE23A9CF54A9F9F8E4F7D2 /* ProxifierSwitchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxifierSwitchApp.swift; sourceTree = "<group>"; };
 		DB79006CA42BE82EDF110060 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		DDB55585A078A203A09C69A9 /* ExtensionCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionCleanup.swift; sourceTree = "<group>"; };
+		E019A1B80D949A7C23CE4BAE /* CleanupProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanupProtocol.swift; sourceTree = "<group>"; };
 		E47325938E0F249DAB98CA85 /* ProxifierController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxifierController.swift; sourceTree = "<group>"; };
 		F6826F0887A9C9A5E0571211 /* Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -40,15 +78,27 @@
 		1F493BC2532584A9CC97CB78 = {
 			isa = PBXGroup;
 			children = (
+				F5B8F5A3D5C719B20616CB32 /* Helper */,
 				C15B5A92CFD1652FDAB245EC /* ProxifierSwitch */,
+				3F82DC3B22C306073DA39960 /* Shared */,
+				D0ED65F5B28867F679B71E22 /* Support */,
 				9F35C3EA7635B6348943C167 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		3F82DC3B22C306073DA39960 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E019A1B80D949A7C23CE4BAE /* CleanupProtocol.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		9F35C3EA7635B6348943C167 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				6255AA78E7CF29E4C77BADA6 /* ProxifierSwitch.app */,
+				A0D2F8550542832EF861A874 /* com.local.ProxifierSwitch.Helper */,
+				04C45C54F736378829C5C362 /* Proxifier Switch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -60,10 +110,12 @@
 				272F68369BC46B072A2E80A4 /* AppState.swift */,
 				1632EC713C26CE1F44ECFD15 /* Assets.xcassets */,
 				F6826F0887A9C9A5E0571211 /* Diagnostics.swift */,
+				DDB55585A078A203A09C69A9 /* ExtensionCleanup.swift */,
+				95750DC85A7E44C070007ADA /* HelperInstallation.swift */,
 				3635D7A1CF003BE9F5B14A1A /* Info.plist */,
-				A7F6A7300CE73C9FE819EB19 /* LoginItemManager.swift */,
 				0BB7CD1A76E93FB21B6877E0 /* MenuBarView.swift */,
 				E47325938E0F249DAB98CA85 /* ProxifierController.swift */,
+				8B40CFA29983E0E9B95D9B13 /* ProxifierSwitch.entitlements */,
 				DAAE23A9CF54A9F9F8E4F7D2 /* ProxifierSwitchApp.swift */,
 				DB79006CA42BE82EDF110060 /* SettingsStore.swift */,
 				AE314D642D18E1E2BF5A790D /* SettingsView.swift */,
@@ -72,23 +124,57 @@
 			path = ProxifierSwitch;
 			sourceTree = "<group>";
 		};
+		D0ED65F5B28867F679B71E22 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				32894DA5937977E0ADD10874 /* ManageHelper.sh */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		F5B8F5A3D5C719B20616CB32 /* Helper */ = {
+			isa = PBXGroup;
+			children = (
+				9412F5462998DA7BB77704DE /* ExtensionProcess.swift */,
+				846CDF4135867CFBE91FF981 /* main.swift */,
+			);
+			path = Helper;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0E009A27AE5112A4ABD911AA /* CleanupHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23F787BF08B6D223A409384A /* Build configuration list for PBXNativeTarget "CleanupHelper" */;
+			buildPhases = (
+				2D5CFA63ED064D8123AD178E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CleanupHelper;
+			productName = CleanupHelper;
+			productReference = A0D2F8550542832EF861A874 /* com.local.ProxifierSwitch.Helper */;
+			productType = "com.apple.product-type.tool";
+		};
 		D483417FA0CBE081EA6E5F58 /* ProxifierSwitch */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D8F99A0D0DC2BE0AB1A932FB /* Build configuration list for PBXNativeTarget "ProxifierSwitch" */;
 			buildPhases = (
 				38A258C73E96CF12277FD729 /* Sources */,
 				AACFF63077F397E5BA6D4C16 /* Resources */,
+				F483D5A7735B139271502513 /* Embed Dependencies */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				0DDDEA7F1CC8E882725A1678 /* PBXTargetDependency */,
 			);
 			name = ProxifierSwitch;
 			productName = ProxifierSwitch;
-			productReference = 6255AA78E7CF29E4C77BADA6 /* ProxifierSwitch.app */;
+			productReference = 04C45C54F736378829C5C362 /* Proxifier Switch.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -100,9 +186,11 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					0E009A27AE5112A4ABD911AA = {
+						ProvisioningStyle = Manual;
+					};
 					D483417FA0CBE081EA6E5F58 = {
-						DevelopmentTeam = "";
-						ProvisioningStyle = Automatic;
+						ProvisioningStyle = Manual;
 					};
 				};
 			};
@@ -118,6 +206,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				0E009A27AE5112A4ABD911AA /* CleanupHelper */,
 				D483417FA0CBE081EA6E5F58 /* ProxifierSwitch */,
 			);
 		};
@@ -129,20 +218,33 @@
 			buildActionMask = 2147483647;
 			files = (
 				8D394D0399D7019971C7AB6C /* Assets.xcassets in Resources */,
+				0F848C3B977668BED3CC20EC /* ManageHelper.sh in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		2D5CFA63ED064D8123AD178E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0BE304D55C8A71F20FEE4E03 /* CleanupProtocol.swift in Sources */,
+				0CAA0682E5B422F448EA4809 /* ExtensionProcess.swift in Sources */,
+				0D213D8CE93981BF240C7B97 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		38A258C73E96CF12277FD729 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				36D5DDFCC293A3A40B3FA04D /* AppConstants.swift in Sources */,
 				7A30624B5BAABBEA9E00CC76 /* AppState.swift in Sources */,
+				63841CA2CB40C7753F0BE150 /* CleanupProtocol.swift in Sources */,
 				8CA52B0F7C2A59C60249028B /* Diagnostics.swift in Sources */,
-				BE01CB2B0DC9583E58517268 /* LoginItemManager.swift in Sources */,
+				1903F4C82CAE1758AFCF93B9 /* ExtensionCleanup.swift in Sources */,
+				24477221F67FCB4BA4774359 /* HelperInstallation.swift in Sources */,
 				E6A65387E08DEEC6BC6A5F03 /* MenuBarView.swift in Sources */,
 				49E846D09AC4AAB279F0F68A /* ProxifierController.swift in Sources */,
 				2C6905B4BCD8C8144C31D7B3 /* ProxifierSwitchApp.swift in Sources */,
@@ -153,6 +255,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0DDDEA7F1CC8E882725A1678 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0E009A27AE5112A4ABD911AA /* CleanupHelper */;
+			targetProxy = ECA61A717629F73408238C18 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0CCC7CCC0B725E76F7B86244 /* Debug */ = {
@@ -188,10 +298,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -209,7 +320,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -221,14 +332,29 @@
 			};
 			name = Debug;
 		};
+		31DA5B1AAF864DA00213572D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_CODE_SIGN_FLAGS = "--identifier $(PRODUCT_BUNDLE_IDENTIFIER)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.ProxifierSwitch.Helper;
+				PRODUCT_MODULE_NAME = CleanupHelper;
+				PRODUCT_NAME = com.local.ProxifierSwitch.Helper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
 		51E683E6F6EA759540B38DCA /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_ENTITLEMENTS = ProxifierSwitch/ProxifierSwitch.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = ProxifierSwitch/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -245,10 +371,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_ENTITLEMENTS = ProxifierSwitch/ProxifierSwitch.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = ProxifierSwitch/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -258,6 +382,23 @@
 				PRODUCT_MODULE_NAME = ProxifierSwitch;
 				PRODUCT_NAME = "Proxifier Switch";
 				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		89067A990F60E1A934270F1F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_CODE_SIGN_FLAGS = "--identifier $(PRODUCT_BUNDLE_IDENTIFIER)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.ProxifierSwitch.Helper;
+				PRODUCT_MODULE_NAME = CleanupHelper;
+				PRODUCT_NAME = com.local.ProxifierSwitch.Helper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
 			};
 			name = Release;
 		};
@@ -294,10 +435,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -309,7 +452,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -323,6 +466,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		23F787BF08B6D223A409384A /* Build configuration list for PBXNativeTarget "CleanupHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31DA5B1AAF864DA00213572D /* Debug */,
+				89067A990F60E1A934270F1F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		CAC0E2E419A1589E084968C1 /* Build configuration list for PBXProject "ProxifierSwitch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

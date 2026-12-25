@@ -18,17 +18,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build release app
-        run: |
-          xcodebuild \
-            -project ProxifierSwitch.xcodeproj \
-            -scheme ProxifierSwitch \
-            -configuration Release \
-            -destination "platform=macOS,arch=arm64" \
-            -derivedDataPath .build \
-            CODE_SIGNING_ALLOWED=YES \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="-" \
-            build
+        run: scripts/build.sh
 
       - name: Create DMG
         run: |

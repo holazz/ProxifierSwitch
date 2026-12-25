@@ -1,30 +1,57 @@
+import CoreLocation
 import CoreWLAN
 import Dispatch
 import Foundation
 import SystemConfiguration
 
-final class WiFiMonitor {
-    var onNetworkChange: (@MainActor () -> Void)?
+enum WiFiConnection: Equatable {
+    case connected(String)
+    case disconnected
+    case unknown
+}
+
+final class WiFiMonitor: NSObject, CLLocationManagerDelegate {
+    var onNetworkChange: (@MainActor (_ addressOnly: Bool) -> Void)?
+    var onAuthorizationChange: (@MainActor (CLAuthorizationStatus) -> Void)?
+    private let locationManager = CLLocationManager()
     private var dynamicStore: SCDynamicStore?
     private var runLoopSource: CFRunLoopSource?
-    private var callbackBox: CallbackBox?
 
+    var locationAuthorization: CLAuthorizationStatus {
+        locationManager.authorizationStatus
+    }
+
+    func requestLocationAuthorization() {
+        locationManager.requestWhenInUseAuthorization()
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            onAuthorizationChange?(locationAuthorization)
+        }
+    }
+
+    @MainActor
     func start() {
         dispatchPrecondition(condition: .onQueue(.main))
         guard dynamicStore == nil else { return }
+        locationManager.delegate = self
 
-        let box = CallbackBox(self)
-        let callback: SCDynamicStoreCallBack = { _, _, info in
+        // The source runs on the main loop and is removed before the monitor is released.
+        let callback: SCDynamicStoreCallBack = { _, changedKeys, info in
             guard let info else { return }
-            let box = Unmanaged<CallbackBox>.fromOpaque(info).takeUnretainedValue()
-            Task { @MainActor in
-                box.monitor?.onNetworkChange?()
+            let monitor = Unmanaged<WiFiMonitor>.fromOpaque(info).takeUnretainedValue()
+            let keys = changedKeys as? [String] ?? []
+            let addressOnly = !keys.isEmpty && keys.allSatisfy(WiFiMonitor.addressKeys.contains)
+            Task { @MainActor [weak monitor] in
+                monitor?.onNetworkChange?(addressOnly)
             }
         }
 
         var context = SCDynamicStoreContext(
             version: 0,
-            info: Unmanaged.passUnretained(box).toOpaque(),
+            info: Unmanaged.passUnretained(self).toOpaque(),
             retain: nil,
             release: nil,
             copyDescription: nil
@@ -35,7 +62,7 @@ final class WiFiMonitor {
             return
         }
 
-        let interfaceName = Self.wiFiInterfaceName()
+        let interfaceName = CWWiFiClient.shared().interface()?.interfaceName
         let keys = Self.notificationKeys(for: interfaceName) as CFArray
 
         guard SCDynamicStoreSetNotificationKeys(dynamicStore, keys, nil) else {
@@ -48,7 +75,6 @@ final class WiFiMonitor {
             return
         }
 
-        self.callbackBox = box
         self.dynamicStore = dynamicStore
         self.runLoopSource = runLoopSource
         CFRunLoopAddSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
@@ -56,102 +82,52 @@ final class WiFiMonitor {
 
     func stop() {
         dispatchPrecondition(condition: .onQueue(.main))
+        locationManager.delegate = nil
         if let runLoopSource {
             CFRunLoopRemoveSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
         }
         runLoopSource = nil
         dynamicStore = nil
-        callbackBox = nil
     }
 
-    func currentSSID() async -> String? {
-        if let ssid = CWWiFiClient.shared().interface()?.ssid(), !ssid.isEmpty {
-            return ssid
-        }
-        return await airportSSID()
+    func currentConnection() async -> WiFiConnection {
+        guard let interface = CWWiFiClient.shared().interface() else { return .unknown }
+        if let ssid = interface.ssid(), !ssid.isEmpty { return .connected(ssid) }
+
+        // A missing name alone can mean location access was denied.
+        guard let name = interface.interfaceName else { return .unknown }
+        let link = SCDynamicStoreCopyValue(nil, Self.linkKey(for: name)) as? [String: Any]
+        let active = link?[kSCPropNetLinkActive as String] as? Bool
+        return active == false ? .disconnected : .unknown
     }
+
+    // Populate the settings field from cache. Only opening the list needs a fresh scan.
+    static func availableSSIDs(scan: Bool) async -> [String] {
+        guard let interface = CWWiFiClient.shared().interface() else { return [] }
+        var names = interface.cachedScanResults()?.compactMap(\.ssid) ?? []
+        if let current = interface.ssid() { names.append(current) }
+        if scan, let networks = try? interface.scanForNetworks(withName: nil) {
+            names += networks.compactMap(\.ssid)
+        }
+        return names
+    }
+
+    private static func linkKey(for interfaceName: String) -> CFString {
+        SCDynamicStoreKeyCreateNetworkInterfaceEntity(
+            nil, kSCDynamicStoreDomainState, interfaceName as CFString, kSCEntNetLink
+        )
+    }
+
+    private static let addressKeys = ["State:/Network/Global/IPv4", "State:/Network/Global/IPv6"]
 
     private static func notificationKeys(for interfaceName: String?) -> [CFString] {
-        var keys = [
-            "State:/Network/Global/IPv4",
-            "State:/Network/Global/IPv6",
-        ]
-
+        var keys = addressKeys
         if let interfaceName, !interfaceName.isEmpty {
+            keys.append(linkKey(for: interfaceName) as String)
             keys.append("State:/Network/Interface/\(interfaceName)/AirPort")
             keys.append("Setup:/Network/Interface/\(interfaceName)/AirPort")
         }
 
         return keys.map { $0 as CFString }
-    }
-
-    private static func wiFiInterfaceName() -> String? {
-        CWWiFiClient.shared().interface()?.interfaceName
-    }
-
-    private func airportSSID() async -> String? {
-        let airportPath = "/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport"
-        guard FileManager.default.isExecutableFile(atPath: airportPath) else { return nil }
-
-        let task = Process()
-        task.executableURL = URL(fileURLWithPath: airportPath)
-        task.arguments = ["-I"]
-
-        let pipe = Pipe()
-        task.standardOutput = pipe
-        task.standardError = Pipe()
-
-        return await withCheckedContinuation { continuation in
-            let completion = SingleResumeContinuation<String?>()
-
-            task.terminationHandler = { process in
-                let data = pipe.fileHandleForReading.readDataToEndOfFile()
-                guard process.terminationStatus == 0 else {
-                    completion.resume(nil, continuation: continuation)
-                    return
-                }
-                completion.resume(Self.parseSSID(fromAirportOutput: data), continuation: continuation)
-            }
-
-            do {
-                try task.run()
-            } catch {
-                completion.resume(nil, continuation: continuation)
-                return
-            }
-
-            Task {
-                try? await Task.sleep(nanoseconds: 2_000_000_000)
-
-                if completion.isPending, task.isRunning {
-                    task.terminate()
-                }
-                completion.resume(nil, continuation: continuation)
-            }
-        }
-    }
-
-    private static func parseSSID(fromAirportOutput data: Data) -> String? {
-        guard let output = String(data: data, encoding: .utf8) else { return nil }
-
-        for line in output.split(separator: "\n") {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            guard trimmed.hasPrefix("SSID:") else { continue }
-
-            let ssid = trimmed
-                .dropFirst("SSID:".count)
-                .trimmingCharacters(in: .whitespacesAndNewlines)
-            return ssid.isEmpty ? nil : ssid
-        }
-
-        return nil
-    }
-}
-
-private final class CallbackBox {
-    weak var monitor: WiFiMonitor?
-
-    init(_ monitor: WiFiMonitor) {
-        self.monitor = monitor
     }
 }

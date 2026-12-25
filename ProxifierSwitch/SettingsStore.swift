@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import ServiceManagement
 import UserNotifications
 
 @MainActor
@@ -30,37 +31,23 @@ final class SettingsStore: ObservableObject {
         }
     }
 
-    @Published var debounceSeconds: Double {
-        didSet {
-            let clamped = Self.clampedDebounceSeconds(debounceSeconds)
-            guard clamped == debounceSeconds else {
-                debounceSeconds = clamped
-                return
-            }
-            defaults.set(clamped, forKey: Keys.debounceSeconds)
-        }
+    @Published var debounceSeconds: Int {
+        didSet { defaults.set(debounceSeconds, forKey: Keys.debounceSeconds) }
     }
 
     @Published var diagnosticLoggingEnabled: Bool {
         didSet {
             defaults.set(diagnosticLoggingEnabled, forKey: Keys.diagnosticLoggingEnabled)
-            diagnostics.setEnabled(diagnosticLoggingEnabled)
+            diagnostics.isEnabled = diagnosticLoggingEnabled
         }
     }
 
     private let defaults = UserDefaults.standard
-    private let loginItemManager = LoginItemManager()
     private let diagnostics = Diagnostics.shared
-    private var isConfiguringLaunchAtLogin = false
 
     init() {
         defaults.register(defaults: [
-            Keys.automationEnabled: false,
-            Keys.targetSSID: "",
-            Keys.proxifierApplicationPath: AppConstants.defaultProxifierApplicationPath,
             Keys.launchAtLogin: true,
-            Keys.showNotifications: false,
-            Keys.debounceSeconds: 1.0,
             Keys.diagnosticLoggingEnabled: true,
         ])
 
@@ -69,11 +56,11 @@ final class SettingsStore: ObservableObject {
         proxifierApplicationPath = defaults.string(forKey: Keys.proxifierApplicationPath) ?? AppConstants.defaultProxifierApplicationPath
         launchAtLogin = defaults.bool(forKey: Keys.launchAtLogin)
         showNotifications = defaults.bool(forKey: Keys.showNotifications)
-        debounceSeconds = Self.clampedDebounceSeconds(defaults.double(forKey: Keys.debounceSeconds))
+        debounceSeconds = min(5, max(1, defaults.integer(forKey: Keys.debounceSeconds)))
         diagnosticLoggingEnabled = defaults.bool(forKey: Keys.diagnosticLoggingEnabled)
 
-        diagnostics.setEnabled(diagnosticLoggingEnabled)
-        reconcileLaunchAtLoginSetting()
+        diagnostics.isEnabled = diagnosticLoggingEnabled
+        configureLaunchAtLogin()
         if showNotifications {
             requestNotificationAuthorization()
         }
@@ -86,41 +73,27 @@ final class SettingsStore: ObservableObject {
         defaults.set(normalized, forKey: Keys.targetSSID)
     }
 
-    static func clampedDebounceSeconds(_ value: Double) -> Double {
-        max(1.0, min(value, 5.0))
-    }
-
     private func configureLaunchAtLogin() {
-        guard !isConfiguringLaunchAtLogin else { return }
-        isConfiguringLaunchAtLogin = true
-        defer { isConfiguringLaunchAtLogin = false }
-
+        let service = SMAppService.mainApp
+        guard launchAtLogin != (service.status == .enabled) else { return }
         do {
             if launchAtLogin {
-                try loginItemManager.install()
-                diagnostics.log("Registered login item")
+                try service.register()
             } else {
-                try loginItemManager.uninstall()
-                diagnostics.log("Unregistered login item")
+                try service.unregister()
             }
         } catch {
-            diagnostics.error("Failed to update login item: \(error.localizedDescription)")
+            diagnostics.error("开机启动设置失败：\(error.localizedDescription)")
         }
     }
 
-    private func reconcileLaunchAtLoginSetting() {
-        let isInstalled = loginItemManager.isInstalled()
-        guard launchAtLogin != isInstalled else { return }
-
-        configureLaunchAtLogin()
-    }
-
     private func requestNotificationAuthorization() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { isGranted, error in
-            if let error {
-                Diagnostics.shared.error("Notification authorization failed: \(error.localizedDescription)")
-            } else {
-                Diagnostics.shared.log("Notification authorization granted: \(isGranted)")
+        Task {
+            do {
+                let granted = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert])
+                diagnostics.log("通知授权：\(granted)")
+            } catch {
+                diagnostics.error("通知授权失败：\(error.localizedDescription)")
             }
         }
     }
